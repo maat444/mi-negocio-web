@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "image_url": "/static/images/carrusel/foto1.jpg",
+        "title": "Tortas tres leches, Milkyway, Ponqué tradicional y mucho más.",
+        "description": "Tortas para toda ocasión y con diseños especiales."
+    },
+    {
+        "id": 2,
+        "image_url": "/static/images/carrusel/foto2.jpg",
+        "title": "Pedidos al 3133490296 en Anapoima Colombia",
+        "description": "Tortas personalizadas con tres días de antelación."
+    },
+    {
+        "id": 3,
+        "image_url": "/static/images/carrusel/foto3.png",
+        "title": "Carrera 2 Número 1/70 Centro Comercial La Terraza.",
+        "description": "Pedidos especiales al WhatsApp 3133490296"
+    }
+]

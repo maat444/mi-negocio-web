@@ -1,0 +1,122 @@
+{
+    "tortas": {
+        "title": "Tortas y pedidos especiales",
+        "description": "Tortas personalizadas para todas tus ocasiones especiales",
+        "emoji": "🎂",
+        "products": [
+            {
+                "id": 1,
+                "name": "Torta Tres Leches",
+                "description": "Deliciosa torta tres leches con relleno de fresa o mora cubierta de vainilla",
+                "currency": "COP",
+                "image": "/static/images/productos/tortas/torta-tres-leches.jpg",
+                "prices": [
+                    {"quantity": "10 personas", "price": 38000},
+                    {"quantity": "20 personas", "price": 65000}
+                ]
+            },
+            {
+                "id": 2,
+                "name": "Torta MilkyWay",
+                "description": "Combinación perfecta de chocolate, arequipe y masa negra mojada en vino",
+                "currency": "COP",
+                "image": "/static/images/productos/tortas/torta-milkyway.jpg",
+                "prices": [
+                    {"quantity": "10 personas", "price": 38000},
+                    {"quantity": "20 personas", "price": 65000}
+                ]
+            },
+            {
+                "id": 3,
+                "name": "Ponqué Tradicional",
+                "description": "Ponqué clásico en masa negra o blanca mojada en vino con frutos secos, nuez triturada y uvas pasas",
+                "currency": "COP",
+                "image": "/static/images/productos/tortas/torta-ponque.jpg",
+                "prices": [
+                    {"quantity": "10 personas", "price": 38000},
+                    {"quantity": "20 personas", "price": 65000}
+                ]
+            }
+        ]
+    },
+    "postres": {
+        "title": "Postres y Galletas",
+        "description": "Deliciosos postres artesanales y galletas recién horneadas",
+        "emoji": "🍰",
+        "products": [
+            {
+                "id": 4,
+                "name": "Brazo de Reina",
+                "description": "Esponjoso brazo de reina relleno de dulce de leche",
+                "currency": "COP",
+                "image": "/static/images/productos/postres/brazo-de-reina.jpg",
+                "prices": [
+                    {"quantity": "Para 10 porciones", "price": 40000},
+                    {"quantity": "Para 20 porciones", "price": 80000}
+                ]
+            },
+            {
+                "id": 5,
+                "name": "Milhojas",
+                "description": "Crujiente milhojas con relleno cremoso y cobertura de merengue",
+                "currency": "COP",
+                "image": "/static/images/productos/postres/milhojas.jpg",
+                "prices": [
+                    {"quantity": "Plancha para 10 personas", "price": 65000},
+                    {"quantity": "Plancha para 20 personas", "price": 120000}
+                ]
+            },
+            {
+                "id": 6,
+                "name": "Fresas con Crema",
+                "description": "Vaso de fresas seleccionadas con crema de vainilla, barquillo, gomas, grajeas y glasé de fresa",
+                "currency": "COP",
+                "image": "/static/images/productos/postres/brownie.jpg",
+                "prices": [
+                    {"quantity": "Vaso 10 onzas", "price": 12000},
+                    {"quantity": "Vaso 16 onzas", "price": 18000}
+                ]
+            }
+        ]
+    },
+    "bebidas": {
+        "title": "Bebidas y más",
+        "description": "Refrescantes bebidas naturales y especiales",
+        "emoji": "🥤",
+        "products": [
+            {
+                "id": 7,
+                "name": "Avena Cubana Especial",
+                "description": "Derivada del almidón de yuca, con esencia de vainilla, leche condensada y canela",
+                "currency": "COP",
+                "image": "/static/images/productos/bebidas/jugo-natural.jpg",
+                "prices": [
+                    {"quantity": "Vaso 16 onzas en local", "price": 7000},
+                    {"quantity": "Para pedidos a domicilio (mínimo 4 vasos, domicilio se paga aparte)", "price": 28000}
+                ]
+            },
+            {
+                "id": 8,
+                "name": "Tinto casero",
+                "description": "Café preparado en olleta como lo hacía la abuela",
+                "currency": "COP",
+                "image": "/static/images/productos/bebidas/cafe.jpg",
+                "prices": [
+                    {"quantity": "Vasito estandar solo en local", "price": 2000},
+                    {"quantity": "Café con leche", "price": 4000}
+                ]
+            },
+            {
+                "id": 9,
+                "name": "Gaseosa de marcas comerciales",
+                "description": "Las más variadas de productos Coca-Cola, Postobón y Pepsi",
+                "currency": "COP",
+                "image": "/static/images/productos/bebidas/batido.jpg",
+                "prices": [
+                    {"quantity": "Solo en botella 350ml de vidrio", "price": 3500},
+                    {"quantity": "Agua 600ml", "price": 3000}
+                ]
+            }
+        ]
+    }
+}

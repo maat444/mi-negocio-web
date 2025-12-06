@@ -1,0 +1,24 @@
+{
+    "section_title": "Mil Ricuras Pastelería",
+    "description": "Fundado en 2017 en Anapoima Colombia por Miguel Antonio López López. Negocio familiar con servicio que se adapta a los requerimientos del cliente. Tortas especiales con diseño personalizado contactar al 3133490296 en Anapoima. Generalmente tenemos disponible tortas Tres Leches, MilkyWay y Ponqué Tradicional. Adicionalmente preparamos sobre pedido torta de Maracuyá y Semillas de Amapola, Brazos de Reina y Milhojas para más de veinte personas. Los pedidos especiales se deben hacer con mínimo tres días de anticipación. El sistema de pedidos es por WhatsApp al número +57 3133490296 o en la tienda física ubicada en la Carrera 2 número 1/70 en el Centro Comercial La Terraza en Anapoima, Colombia. El horario de atención es de lunes a domingo desde las 8:00 AM hasta las 8:00 PM. Para apartar una torta se debe realizar un abono del 50 por ciento al valor total del pedido. Se reciben abonos por transferencia bancaria, plataformas digitales Nequi, Daviplata, o en efectivo en la tienda física. El resto del valor se cancela al momento de recoger el pedido en la tienda física. Al realizar el abono en transferencia o plataformas digitales, se debe enviar el comprobante al WhatsApp 3133490296 para asignarle una factura. Una vez realizado el abono, el pedido queda reservado y no se aceptan devoluciones. En caso de cancelación del pedido, el abono solo es reembolsable en otros productos Mil Ricuras. Mil Ricuras Pastelería se compromete con la calidad del producto y se le exige al usuario hacer un buen manejo del producto en cuestiones de refrigeración y transporte. Las decoraciones especiales tienen un costo adicional al valor por porciones general, para pedidos de más de 20 personas contactar directamente al WhatsApp 3133490296.",
+    "features": [
+        {
+            "id": "tortas",
+            "icon": "fa-birthday-cake",
+            "title": "Tortas y pedidos especiales",
+            "subtitle": "Tortas personalizadas para toda ocasión"
+        },
+        {
+            "id": "postres",
+            "icon": "fa-cookie",
+            "title": "Postres y Galletas",
+            "subtitle": "Detalles de fina coquetería para compartir casualmente"
+        },
+        {
+            "id": "bebidas",
+            "icon": "fa-glass-water",
+            "title": "Bebidas y más",
+            "subtitle": "Suaves y refrescantes para acompañar"
+        }
+    ]
+}

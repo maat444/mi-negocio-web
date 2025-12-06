@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- CONFIGURACIÓN DE METADATOS - EDITABLE -->
+    <title>{{ page_title }} - Sitio Oficial Mil Ricuras Pastelería</title>
+    <meta name="description" content="{{ business.description }}">
+    <meta name="keywords" content="negocio, productos, servicios, calidad, profesional">
+    <meta name="author" content="{{ business.name }}">
+    
+    <!-- FAVICON - REEMPLAZAR CON EL LOGO DEL NEGOCIO -->
+    <link rel="icon" href="/static/images/icono.png" type="image/png">
+    
+    <!-- HOJAS DE ESTILO -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- ICONOS (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- FUENTES DE GOOGLE - EDITABLE (cambiar fuentes si se desea) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- GOOGLE MAPS API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD-rgW51VZCBEAfZitQEGBopPI48k91zHs&language=es"></script>
+    
+    <!-- SCRIPT PARA WHATSAPP -->
+    <script>
+        // Función para abrir WhatsApp con mensaje genérico
+        function openWhatsApp() {
+            // Número de WhatsApp con formato internacional (sin espacios ni caracteres especiales)
+            const phoneNumber = "{{ business.whatsapp }}".replace(/\D/g, '');
+            
+            // Mensaje genérico de contacto
+            const message = "Hola 👋, me gustaría obtener más información sobre los productos y servicios de Mil Ricuras. ¿Podrían ayudarme?";
+            
+            // Construir URL de WhatsApp Web
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Abrir en pestaña nueva
+            window.open(url, '_blank');
+        }
+    </script>
+    
+    <!-- AUDIO DE BIENVENIDA (elemento oculto) -->
+<audio id="welcomeAudio" style="display: none;">
+    <source src="/static/audio/welcome.mp3" type="audio/mpeg">
+    <source src="/static/audio/welcome.ogg" type="audio/ogg">
+    Tu navegador no soporta audio HTML5.
+</audio>
+
+<!-- MODAL DE BIENVENIDA -->
+<div id="welcomeModal" class="modal">
+    <div class="modal-content">
+        <h2>¡Bienvenido a {{ business.name }}!</h2>
+        <p>Escucha nuestro mensaje de bienvenida.</p>
+        <div class="modal-buttons">
+            <button id="playAudioBtn" class="btn-modal btn-modal-primary">
+                <i class="fas fa-play"></i> Reproducir
+            </button>
+            <button id="skipAudioBtn" class="btn-modal btn-modal-secondary">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE UBICACIÓN CON MAPA -->
+<div id="locationModal" class="modal">
+    <div class="modal-content location-modal">
+        <button class="modal-close" onclick="closeLocationModal()">✕</button>
+        <h2>📍 Nuestra Ubicación</h2>
+        
+        <div class="location-info">
+            <p><strong>{{ business.name }}</strong></p>
+            <p><i class="fas fa-map-marker-alt"></i> {{ business.address }}</p>
+            <p><i class="fas fa-phone"></i> {{ business.phone }}</p>
+        </div>
+        
+        <div id="map" class="location-map"></div>
+        
+        <div class="location-buttons">
+            <a href="{{ business.google_maps_url }}" target="_blank" class="btn btn-primary" id="openMapsBtn">
+                <i class="fas fa-external-link-alt"></i> Abrir en Google Maps
+            </a>
+            <button class="btn btn-secondary" onclick="getCurrentLocation()">
+                <i class="fas fa-location-arrow"></i> Mi Ubicación Actual
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE PRODUCTOS -->
+<div id="productsModal" class="modal">
+    <div class="modal-content products-modal">
+        <button class="modal-close" onclick="closeProductsModal()">✕</button>
+        <h2 id="productsCategoryTitle">Productos</h2>
+        <div id="productsContainer" class="products-grid">
+            <!-- Los productos se cargarán dinámicamente aquí -->
+        </div>
+    </div>
+</div>
+
+</head>
+<body>
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/{{ business.whatsapp | replace(' ', '') }}" target="_blank" class="whatsapp-float" title="Contáctanos por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="header">
+        <div class="container header-container">
+            <!-- LOGO Y NOMBRE DEL NEGOCIO - EDITABLE -->
+            <div class="logo-section">
+                <!-- LOGO - REEMPLAZAR LA RUTA DE LA IMAGEN -->
+                <img src="/static/images/logo.png" alt="Logo {{ business.name }}" class="logo">
+                <div class="business-name">
+                    <h1>{{ business.name }}</h1>
+                    <p class="slogan">{{ business.slogan }}</p>
+                </div>
+            </div>
+            
+            <!-- MENÚ DE NAVEGACIÓN (expandible en el futuro) -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="active">Inicio</a></li>
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#" onclick="openLocationModal()" class="location-link">Ubicación</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <!-- BOTÓN WHATSAPP PARA MÓVILES -->
+            <div class="whatsapp-mobile">
+                <button class="btn-whatsapp" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        
+        <!-- SECCIÓN DEL CARRUSEL DE FOTOS -->
+        <section id="home" class="carousel-section">
+            <div class="container">
+                <h2 class="section-title">Mil Ricuras Anapoima</h2>
+                <div class="carousel-container">
+                    <!-- CARRUSEL DE IMÁGENES -->
+                    <div class="carousel" id="imageCarousel">
+                        {% for image in carousel_images %}
+                        <div class="carousel-slide {% if loop.first %}active{% endif %}">
+                            <img src="{{ image.image_url }}" alt="{{ image.title }}">
+                            <div class="carousel-caption">
+                                <h3>{{ image.title }}</h3>
+                                <p>{{ image.description }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- CONTROLES DEL CARRUSEL -->
+                    <button class="carousel-control prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-control next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- INDICADORES DEL CARRUSEL -->
+                    <div class="carousel-indicators">
+                        {% for image in carousel_images %}
+                        <span class="indicator {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}"></span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN INFORMACIÓN DEL NEGOCIO -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">{{ nosotros.section_title }}</h2>
+                <div class="about-content">
+                    <div class="nosotros-descripcion">
+                        {{ nosotros_descripcion|safe }}
+                    </div>
+                    <div class="features">
+                        {% for feature in nosotros.features %}
+                        <div class="feature product-category" onclick="openProductsModal('{{ feature.id }}')">
+                            <i class="fas {{ feature.icon }}"></i>
+                            <h3>{{ feature.title }}</h3>
+                            <p>{{ feature.subtitle }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN DE CONTACTO -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Contáctanos</h2>
+                <div class="contact-content">
+                    <!-- INFORMACIÓN DE CONTACTO -->
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h3>Ubicación</h3>
+                                <p>{{ business.address }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h3>Teléfono</h3>
+                                <p><a href="tel:{{ business.phone }}">{{ business.phone }}</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h3>Email</h3>
+                                <p><a href="mailto:{{ business.email }}">{{ business.email }}</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h3>Horario de Atención</h3>
+                                <p>{{ business.business_hours.weekdays }}</p>
+                                <p>{{ business.business_hours.weekends }}</p>
+                                <p>{{ business.business_hours.sunday }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BOTONES DE ACCIÓN -->
+                    <div class="contact-actions">
+                        <button class="btn btn-whatsapp-large" onclick="openWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        
+                        <div class="social-media">
+                            <h3>Síguenos en Redes Sociales</h3>
+                            <div class="social-icons">
+                                {% if business.social_media.facebook %}
+                                <a href="{{ business.social_media.facebook }}" target="_blank" class="social-icon facebook" title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                {% endif %}
+                                
+                                {% if business.social_media.instagram %}
+                                <a href="{{ business.social_media.instagram }}" target="_blank" class="social-icon instagram" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                {% endif %}
+                                
+                                {% if business.social_media.tiktok %}
+                                <a href="{{ business.social_media.tiktok }}" target="_blank" class="social-icon tiktok" title="TikTok">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <!-- LOGO EN EL FOOTER - EDITABLE -->
+                    <img src="/static/images/logo.png" alt="Logo {{ business.name }}" class="footer-logo-img">
+                    <h3>{{ business.name }}</h3>
+                </div>
+                
+                <div class="footer-info">
+                    <p>&copy; <span id="currentYear"></span> {{ business.name }}. Todos los derechos reservados.</p>
+                    <p class="footer-address">{{ business.address }}</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#home">Inicio</a> | 
+                    <a href="#about">Nosotros</a> | 
+                    <a href="#">Ubicación</a> | 
+                    <a href="#contact">Contacto</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="/static/js/main.js"></script>
+    
+    <!-- SCRIPT PARA VERIFICAR WHATSAPP SYSTEM -->
+    <script>
+        // Verificar que las funciones estén disponibles
+        window.addEventListener('load', function() {
+            console.log('=' * 50);
+            console.log('✅ SISTEMA DE WHATSAPP VERIFICACIÓN');
+            console.log('=' * 50);
+            console.log('📌 shareProduct:', typeof shareProduct === 'function' ? '✓ Disponible' : '✗ NO DISPONIBLE');
+            console.log('📌 openWhatsApp:', typeof openWhatsApp === 'function' ? '✓ Disponible' : '✗ NO DISPONIBLE');
+            console.log('📌 lastWhatsAppAction:', typeof lastWhatsAppAction);
+            console.log('=' * 50);
+        });
+    </script>
+    
+    <!-- SCRIPT PARA AÑO ACTUAL EN FOOTER -->
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
